@@ -126,3 +126,28 @@ def test_category_without_products() -> None:
     assert get_private_products(category) == []
     assert Category.category_count == 1
     assert Category.product_count == 0
+
+
+def test_category_str(first_category: Category) -> None:
+    """Проверяет строковое представление категории."""
+    assert str(first_category) == "Smartphones, количество продуктов: 27 шт."
+
+
+def test_category_str_empty() -> None:
+    """Проверяет строковое представление пустой категории."""
+    category = Category("Empty", "No products")
+
+    assert str(category) == "Empty, количество продуктов: 0 шт."
+
+
+def test_category_str_after_add_product(
+    first_product: Product,
+    second_product: Product,
+) -> None:
+    """Проверяет, что строковое представление учитывает добавленные товары."""
+    category = Category("Smartphones", "Mobile phones")
+
+    category.add_product(first_product)
+    category.add_product(second_product)
+
+    assert str(category) == "Smartphones, количество продуктов: 13 шт."
