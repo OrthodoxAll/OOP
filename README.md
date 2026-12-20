@@ -7,21 +7,39 @@
 ```
 src/
 ├── category.py   # класс Category
-├── product.py    # класс Product
+├── product.py    # Product, Smartphone, LawnGrass
 └── utils.py      # чтение JSON и создание объектов
 tests/
 ├── conftest.py       # общие фикстуры
+├── helpers.py        # вспомогательные функции для тестов
 ├── test_category.py  # тесты Category
-├── test_product.py   # тесты Product
+├── test_product.py   # тесты Product и наследников
 └── test_utils.py     # тесты работы с JSON
 data/
 └── products.json     # данные о товарах
 ```
 
+## Реализованная функциональность
+
+- Классы-наследники `Product`:
+  - `Smartphone` — дополнительно хранит `efficiency`, `model`, `memory`, `color`;
+  - `LawnGrass` — дополнительно хранит `country`, `germination_period`, `color`.
+- Сложение товаров (`__add__`) разрешено только для объектов одного класса
+  (проверка через `type()`); при попытке сложить разные классы выбрасывается `TypeError`.
+- В `Category.add_product()` можно добавлять только объекты `Product` и его
+  наследников (проверка через `isinstance()`); при добавлении другого объекта
+  выбрасывается `TypeError`.
+
 ## Установка
 
 ```bash
 poetry install --with dev,lint
+```
+
+## Проверка main.py
+
+```bash
+poetry run python main.py
 ```
 
 ## Запуск тестов
@@ -46,6 +64,9 @@ poetry run pytest
 
 - корректность инициализации объектов `Product` (все атрибуты, типы, разные наборы данных);
 - корректность инициализации объектов `Category` (в том числе пустой список товаров);
+- корректность инициализации `Smartphone` и `LawnGrass`, наследование от `Product`;
+- сложение товаров одного класса и ошибку `TypeError` при сложении разных классов;
+- добавление товаров в категорию и ошибку `TypeError` при добавлении не-продукта;
 - подсчёт количества продуктов (`Category.product_count`);
 - подсчёт количества категорий (`Category.category_count`);
 - создание категорий и товаров из JSON-файла.
