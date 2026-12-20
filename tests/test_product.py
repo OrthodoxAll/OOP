@@ -117,3 +117,27 @@ def test_price_setter_non_positive(
 
     assert first_product.price == 180000.0
     assert "Цена не должна быть нулевая или отрицательная" in capsys.readouterr().out
+
+
+def test_product_str(first_product: Product) -> None:
+    """Проверяет строковое представление товара."""
+    assert str(first_product) == "Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт."
+
+
+def test_product_str_with_zero_quantity() -> None:
+    """Проверяет строковое представление товара без остатка."""
+    product = Product("Телевизор", "Нет в наличии", 0.0, 0)
+
+    assert str(product) == "Телевизор, 0.0 руб. Остаток: 0 шт."
+
+
+def test_product_add(first_product: Product, second_product: Product) -> None:
+    """Проверяет сложение товаров: цена × количество."""
+    assert first_product + second_product == 2580000.0
+
+
+def test_product_add_with_third_product(third_product: Product) -> None:
+    """Проверяет сложение товара с нулевым остатком."""
+    product = Product("Телевизор", "Нет в наличии", 100.0, 0)
+
+    assert product + third_product == 434000.0
