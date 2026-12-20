@@ -17,8 +17,10 @@ class Category:
         for product in products or []:
             self.add_product(product)
 
-    def add_product(self, product: Product) -> None:
+    def add_product(self, product: object) -> None:
         """Добавляет товар в приватный список и увеличивает счётчик продуктов."""
+        if not isinstance(product, Product):
+            raise TypeError
         self.__products.append(product)
         Category.product_count += 1
 
