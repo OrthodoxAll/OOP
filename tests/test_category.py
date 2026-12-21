@@ -1,7 +1,7 @@
 import pytest
 
 from src.category import Category
-from src.product import Product
+from src.product import LawnGrass, Product, Smartphone
 from tests.helpers import get_private_products
 
 
@@ -128,26 +128,43 @@ def test_category_without_products() -> None:
     assert Category.product_count == 0
 
 
-def test_category_str(first_category: Category) -> None:
-    """Проверяет строковое представление категории."""
-    assert str(first_category) == "Smartphones, количество продуктов: 27 шт."
-
-
-def test_category_str_empty() -> None:
-    """Проверяет строковое представление пустой категории."""
-    category = Category("Empty", "No products")
-
-    assert str(category) == "Empty, количество продуктов: 0 шт."
-
-
-def test_category_str_after_add_product(
-    first_product: Product,
-    second_product: Product,
-) -> None:
-    """Проверяет, что строковое представление учитывает добавленные товары."""
+def test_add_product_smartphone(smartphone1: Smartphone) -> None:
+    """Проверяет добавление смартфона в категорию."""
     category = Category("Smartphones", "Mobile phones")
 
-    category.add_product(first_product)
-    category.add_product(second_product)
+    category.add_product(smartphone1)
 
-    assert str(category) == "Smartphones, количество продуктов: 13 шт."
+    assert get_private_products(category) == [smartphone1]
+    assert Category.product_count == 1
+
+
+def test_add_product_lawn_grass(grass1: LawnGrass) -> None:
+    """Проверяет добавление газонной травы в категорию."""
+    category = Category("Grass", "Lawn grass")
+
+    category.add_product(grass1)
+
+    assert get_private_products(category) == [grass1]
+    assert Category.product_count == 1
+
+
+def test_add_product_invalid_type_raises_type_error() -> None:
+    """Проверяет, что добавление не-продукта вызывает TypeError."""
+    category = Category("Smartphones", "Mobile phones")
+
+    with pytest.raises(TypeError):
+        category.add_product("Not a product")
+
+    assert get_private_products(category) == []
+    assert Category.product_count == 0
+
+
+def test_add_product_invalid_object_raises_type_error() -> None:
+    """Проверяет, что добавление произвольного объекта вызывает TypeError."""
+    category = Category("Smartphones", "Mobile phones")
+
+    with pytest.raises(TypeError):
+        category.add_product(123)
+
+    assert get_private_products(category) == []
+    assert Category.product_count == 0

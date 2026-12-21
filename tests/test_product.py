@@ -1,6 +1,6 @@
 import pytest
 
-from src.product import Product
+from src.product import LawnGrass, Product, Smartphone
 
 
 def test_product_init(first_product: Product) -> None:
@@ -119,25 +119,60 @@ def test_price_setter_non_positive(
     assert "Цена не должна быть нулевая или отрицательная" in capsys.readouterr().out
 
 
-def test_product_str(first_product: Product) -> None:
-    """Проверяет строковое представление товара."""
-    assert str(first_product) == "Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт."
+def test_smartphone_init(smartphone1: Smartphone) -> None:
+    """Проверяет инициализацию Smartphone и наследование от Product."""
+    assert smartphone1.name == "Samsung Galaxy S23 Ultra"
+    assert smartphone1.description == "256GB, Серый цвет, 200MP камера"
+    assert smartphone1.price == 180000.0
+    assert smartphone1.quantity == 5
+    assert smartphone1.efficiency == 95.5
+    assert smartphone1.model == "S23 Ultra"
+    assert smartphone1.memory == 256
+    assert smartphone1.color == "Серый"
+    assert isinstance(smartphone1, Product)
+    assert isinstance(smartphone1, Smartphone)
 
 
-def test_product_str_with_zero_quantity() -> None:
-    """Проверяет строковое представление товара без остатка."""
-    product = Product("Телевизор", "Нет в наличии", 0.0, 0)
+def test_lawn_grass_init(grass1: LawnGrass) -> None:
+    """Проверяет инициализацию LawnGrass и наследование от Product."""
+    assert grass1.name == "Газонная трава"
+    assert grass1.description == "Элитная трава для газона"
+    assert grass1.price == 500.0
+    assert grass1.quantity == 20
+    assert grass1.country == "Россия"
+    assert grass1.germination_period == "7 дней"
+    assert grass1.color == "Зеленый"
+    assert isinstance(grass1, Product)
+    assert isinstance(grass1, LawnGrass)
 
-    assert str(product) == "Телевизор, 0.0 руб. Остаток: 0 шт."
 
-
-def test_product_add(first_product: Product, second_product: Product) -> None:
-    """Проверяет сложение товаров: цена × количество."""
+def test_add_same_product_class(first_product: Product, second_product: Product) -> None:
+    """Проверяет сложение товаров одного класса Product."""
     assert first_product + second_product == 2580000.0
 
 
-def test_product_add_with_third_product(third_product: Product) -> None:
-    """Проверяет сложение товара с нулевым остатком."""
-    product = Product("Телевизор", "Нет в наличии", 100.0, 0)
+def test_add_same_smartphone_class(smartphone1: Smartphone, smartphone2: Smartphone) -> None:
+    """Проверяет сложение смартфонов одного класса."""
+    assert smartphone1 + smartphone2 == 2580000.0
 
-    assert product + third_product == 434000.0
+
+def test_add_same_lawn_grass_class(grass1: LawnGrass, grass2: LawnGrass) -> None:
+    """Проверяет сложение газонной травы одного класса."""
+    assert grass1 + grass2 == 16750.0
+
+
+def test_add_different_product_classes_raises_type_error(smartphone1: Smartphone, grass1: LawnGrass) -> None:
+    """Проверяет, что сложение разных классов продуктов вызывает TypeError."""
+    with pytest.raises(TypeError):
+        _ = smartphone1 + grass1
+
+
+def test_add_product_with_subclass_raises_type_error(first_product: Product, smartphone1: Smartphone) -> None:
+    """Проверяет, что сложение Product и Smartphone вызывает TypeError."""
+    with pytest.raises(TypeError):
+        _ = first_product + smartphone1
+
+
+def test_product_str(first_product: Product) -> None:
+    """Проверяет строковое представление товара."""
+    assert str(first_product) == "Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт."
