@@ -34,6 +34,9 @@ class Product:
             raise TypeError
         return self.price * self.quantity + other.price * other.quantity
 
+    def __str__(self) -> str:
+        return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
+
 
 class Smartphone(Product):
     def __init__(
