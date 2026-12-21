@@ -171,3 +171,8 @@ def test_add_product_with_subclass_raises_type_error(first_product: Product, sma
     """Проверяет, что сложение Product и Smartphone вызывает TypeError."""
     with pytest.raises(TypeError):
         _ = first_product + smartphone1
+
+
+def test_product_str(first_product: Product) -> None:
+    """Проверяет строковое представление товара."""
+    assert str(first_product) == "Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт."
